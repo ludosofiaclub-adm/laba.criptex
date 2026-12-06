@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Críptex de Praga — Ludosofía</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel & Cormorant Garamond -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold-antique: #d4af37;
+            --gold-bright: #f3d266;
+            --gold-deep: #8c6a1c;
+            --amber-candle: #f59e0b;
+            --parchment: #f3e5ab;
+            --parchment-dim: #cbb882;
+            --oak-dark: #0d0907;
+            --oak-mid: #231710;
+            --bronze-dark: #2c2117;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            background-color: #0d0907;
+            color: var(--parchment);
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+            position: relative;
+            background-image:
+                /* Luz cenital azulada de ventanal gótico lejano */
+                radial-gradient(ellipse at 50% -10%, rgba(56, 78, 108, 0.22) 0%, transparent 55%),
+                /* Resplandor cálido de vela a la derecha */
+                radial-gradient(circle at 86% 36%, rgba(245, 158, 11, 0.17) 0%, rgba(180, 83, 9, 0.06) 35%, transparent 65%),
+                /* Resplandor cálido de lectura */
+                radial-gradient(circle at 22% 72%, rgba(212, 175, 55, 0.09) 0%, transparent 50%),
+                /* Madera de roble oscuro en penumbra */
+                linear-gradient(165deg, #160e09 0%, #0d0907 48%, #1a100a 100%);
+        }
+
+        /* Textura sutil de grano de pergamino y polvo en el aire */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.28;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.22'/%3E%3C/svg%3E");
+        }
+
+        /* Esquina superior izquierda tipo pergamino rasgado sutil */
+        .parchment-corner {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 150px;
+            height: 190px;
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0.22;
+            background: linear-gradient(135deg, #d8c28a 0%, #8c7343 58%, transparent 62%);
+            clip-path: polygon(0 0, 100% 0, 68% 24%, 76% 42%, 44% 64%, 25% 88%, 0 100%);
+            filter: drop-shadow(4px 8px 14px rgba(0, 0, 0, 0.85));
+        }
+
+        .cinzel {
+            font-family: 'Cinzel', serif;
+        }
+
+        /* Título dorado metálico fiel a la portada */
+        .title-gold {
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            background: linear-gradient(180deg, #fce79c 0%, #d4af37 48%, #9a741e 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.92)) drop-shadow(0 0 22px rgba(212, 175, 55, 0.22));
+            letter-spacing: 0.08em;
+        }
+
+        /* Animación de llama de vela ambiental */
+        @keyframes candleFlicker {
+            0%, 100% { opacity: 0.85; transform: scale(1) translateY(0); }
+            25% { opacity: 1; transform: scale(1.04) translateY(-1px); }
+            50% { opacity: 0.78; transform: scale(0.98) translateY(0.5px); }
+            75% { opacity: 0.95; transform: scale(1.02) translateY(-0.5px); }
+        }
+
+        .candle-aura {
+            animation: candleFlicker 4.2s infinite ease-in-out;
+        }
+
+        /* Paneles de madera noble y pergamino oscuro */
+        .oak-panel {
+            background: linear-gradient(160deg, rgba(34, 22, 14, 0.86) 0%, rgba(15, 10, 7, 0.94) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.28);
+            box-shadow:
+                0 20px 50px rgba(0, 0, 0, 0.85),
+                inset 0 1px 0 rgba(243, 229, 171, 0.12),
+                inset 0 0 35px rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            position: relative;
+            z-index: 10;
+        }
+
+        .parchment-box {
+            background:
+                radial-gradient(circle at 50% 30%, rgba(243, 229, 171, 0.11) 0%, rgba(26, 17, 10, 0.82) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.34);
+            box-shadow:
+                inset 0 2px 18px rgba(0, 0, 0, 0.8),
+                0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Contenedor del Artefacto Dial SVG - Fluido para móvil y escritorio */
+        .cryptex-stage {
+            position: relative;
+            width: min(90vw, 490px);
+            max-width: 100%;
+            aspect-ratio: 1 / 1;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.92));
+        }
+
+        .cryptex-svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+            touch-action: manipulation;
+        }
+
+        /* Anillos giratorios con inercia mecánica de bronce */
+        .dial-ring {
+            transform-origin: 250px 250px;
+            transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+            cursor: pointer;
+        }
+
+        .dial-ring:hover .ring-highlight {
+            stroke: #f3d266;
+            stroke-opacity: 0.85;
+        }
+
+        /* Núcleo central donde se leen los 3 versos */
+        .haiku-core-overlay {
+            position: absolute;
+            width: 66%;
+            height: 66%;
+            border-radius: 50%;
+            background: radial-gradient(circle at 45% 35%, rgba(36, 23, 14, 0.96) 0%, rgba(13, 9, 7, 0.99) 78%, rgba(8, 5, 3, 1) 100%);
+            border: 2px solid rgba(212, 175, 55, 0.6);
+            box-shadow:
+                inset 0 0 28px rgba(0, 0, 0, 0.95),
+                inset 0 0 14px rgba(245, 158, 11, 0.2),
+                0 0 26px rgba(0, 0, 0, 0.92);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0.7rem 0.6rem;
+            text-align: center;
+            z-index: 15;
+        }
+
+        /* Ranuras interactivas de cada verso con área táctil cómoda */
+        .verse-slot {
+            width: 100%;
+            min-height: 44px;
+            padding: 0.28rem 0.45rem;
+            border-radius: 0.55rem;
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.25s ease, transform 0.2s ease;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        .verse-slot:hover {
+            background-color: rgba(212, 175, 55, 0.12);
+        }
+
+        .verse-slot:active {
+            transform: scale(0.985);
+        }
+
+        .verse-text {
+            font-size: clamp(1.18rem, 3.6vw, 1.72rem);
+            line-height: 1.18;
+            color: #fff8e7;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.98);
+            display: block;
+            transition: color 0.3s ease, text-shadow 0.3s ease;
+            word-break: break-word;
+        }
+
+        .verse-slot:hover .verse-text {
+            color: #fffdf5;
+        }
+
+        /* Estado activo mientras los glifos cabalísticos se rearman */
+        .verse-scrambling {
+            color: #f3d266 !important;
+            text-shadow: 0 0 14px rgba(245, 158, 11, 0.55), 0 2px 8px rgba(0, 0, 0, 0.95);
+        }
+
+        .scramble-glyph {
+            color: #f59e0b;
+            font-weight: 500;
+            text-shadow: 0 0 8px rgba(245, 158, 11, 0.75);
+        }
+
+        /* Botón sello de bronce envejecido con área táctil >= 44px */
+        .btn-bronze {
+            min-height: 44px;
+            background: linear-gradient(180deg, #3b2a1a 0%, #22160d 55%, #170e08 100%);
+            border: 1px solid rgba(212, 175, 55, 0.55);
+            color: var(--parchment);
+            box-shadow:
+                0 4px 14px rgba(0, 0, 0, 0.75),
+                inset 0 1px 0 rgba(243, 229, 171, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        .btn-bronze:hover:not(:disabled) {
+            border-color: #f3d266;
+            color: #fff8dc;
+            background: linear-gradient(180deg, #4d3722 0%, #2d1d11 60%, #1d120a 100%);
+            box-shadow:
+                0 0 20px rgba(212, 175, 55, 0.28),
+                inset 0 1px 0 rgba(255, 248, 220, 0.3);
+        }
+
+        .btn-bronze:active:not(:disabled) {
+            transform: translateY(1px);
+        }
+
+        .btn-bronze:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        /* Entradas de la pizarra Vestigios del Nombre */
+        .vestigio-card {
+            background: linear-gradient(145deg, rgba(243, 229, 171, 0.07) 0%, rgba(20, 12, 8, 0.68) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.22);
+            border-left: 3px solid var(--gold-antique);
+            animation: appearClay 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+
+        @keyframes appearClay {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Scrollbar envejecido */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(15, 9, 6, 0.6);
+            border-radius: 8px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(212, 175, 55, 0.35);
+            border-radius: 8px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(212, 175, 55, 0.6);
+        }
+
+        /* Mensaje de disolución momentáneo */
+        .chaos-whisper {
+            transition: opacity 0.45s ease;
+        }
+    </style>
+</head>
+<body class="px-3 py-5 sm:px-6 md:px-10 flex flex-col items-center justify-between overflow-x-hidden">
+
+    <!-- Detalle ambiental de pergamino en esquina -->
+    <div class="parchment-corner" aria-hidden="true"></div>
+
+    <!-- Notificación flotante sutil -->
+    <div id="toast-notice" role="status" aria-live="polite"
+         class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:max-w-md z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300 bg-[#1a110b]/95 border border-[#d4af37]/70 text-[#f3e5ab] px-4 py-3.5 rounded-xl shadow-2xl text-base tracking-wide flex items-center justify-center sm:justify-start gap-2.5">
+        <span class="text-[#f59e0b] text-lg shrink-0">✦</span>
+        <span id="toast-text">Vestigio grabado en la arcilla</span>
+    </div>
+
+    <!-- 1. CABECERA EDITORIAL Y FILOSÓFICA -->
+    <header class="w-full max-w-6xl text-center mb-6 md:mb-8 relative z-10 px-1">
+        <div class="flex items-center justify-center gap-2.5 sm:gap-3 mb-2">
+            <span class="h-px w-8 sm:w-16 bg-gradient-to-r from-transparent to-[#d4af37]/60"></span>
+            <p class="cinzel text-xs sm:text-sm tracking-[0.25em] sm:tracking-[0.35em] text-[#cbb882] uppercase">
+                Ludosofía · Sociedad Hebraica Argentina
+            </p>
+            <span class="h-px w-8 sm:w-16 bg-gradient-to-l from-transparent to-[#d4af37]/60"></span>
+        </div>
+
+        <h1 class="title-gold text-3xl sm:text-5xl md:text-6xl uppercase leading-tight mb-2">
+            EL CRÍPTEX DE PRAGA
+        </h1>
+
+        <p class="text-[#f3e5ab]/95 text-xl sm:text-2xl md:text-[1.7rem] italic font-normal tracking-wide max-w-2xl mx-auto leading-snug">
+            Una Exploración Filosófica sobre el Nombre y el Lenguaje
+        </p>
+
+        <p class="text-[#cbb882]/85 text-base sm:text-lg mt-2 tracking-wider">
+            Inspirado en <em class="text-[#f3e5ab]">El Golem</em> de J. L. Borges · <span class="text-[#d4af37]">Julián Macías</span>
+        </p>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL: 2 COLUMNAS EN ESCRITORIO, 1 EN MÓVIL -->
+    <main class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 items-start relative z-10">
+
+        <!-- COLUMNA IZQUIERDA (7 cols): EL ARTEFACTO CRÍPTEX + INSCRIPCIÓN Y ENVÍO AL AUTOR -->
+        <section aria-label="Artefacto Críptex de Praga" class="lg:col-span-7 oak-panel rounded-2xl p-4 sm:p-7 flex flex-col items-center">
+
+            <!-- Barra superior del artefacto: métrica y control de sonido de engranaje -->
+            <div class="w-full flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-[#d4af37]/20">
+                <div class="flex items-center gap-2">
+                    <span class="candle-aura inline-block w-2.5 h-2.5 rounded-full bg-[#f59e0b] shadow-[0_0_10px_#f59e0b]"></span>
+                    <span class="cinzel text-xs sm:text-sm tracking-[0.2em] text-[#cbb882] uppercase">
+                        Haiku · <strong class="text-[#f3d266] font-semibold">5 · 7 · 5</strong>
+                    </span>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <span id="polarity-label" class="cinzel text-xs tracking-[0.16em] text-[#d4af37] uppercase px-3 py-1.5 rounded-full bg-black/45 border border-[#d4af37]/30">
+                        Origen → Fin
+                    </span>
+                    <button type="button" id="sound-toggle" onclick="toggleAudio()"
+                            aria-pressed="true"
+                            title="Activar o silenciar el mecanismo de bronce"
+                            class="min-h-[38px] cinzel text-xs tracking-[0.14em] uppercase px-3 py-1.5 rounded-full border border-[#d4af37]/35 bg-black/45 text-[#f3e5ab] hover:border-[#f3d266] transition-colors flex items-center gap-1.5">
+                        <span id="sound-icon">🔊</span>
+                        <span id="sound-text">Bronce</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 2. EL ARTEFACTO CRÍPTEX (DIAL CIRCULAR + ANILLOS CONCÉNTRICOS) -->
+            <div class="cryptex-stage my-2 sm:my-3">
+                <!-- SVG de anillos concéntricos de bronce, letras hebreas y los 7 conceptos -->
+                <svg class="cryptex-svg" viewBox="0 0 500 500" aria-hidden="true">
+                    <defs>
+                        <!-- Gradientes metálicos de bronce y oro envejecido -->
+                        <radialGradient id="bronzeOuter" cx="40%" cy="35%" r="65%">
+                            <stop offset="0%" stop-color="#5c4328"/>
+                            <stop offset="55%" stop-color="#2e2013"/>
+                            <stop offset="100%" stop-color="#140d07"/>
+                        </radialGradient>
+                        <radialGradient id="parchmentRing" cx="50%" cy="40%" r="60%">
+                            <stop offset="0%" stop-color="#46331f"/>
+                            <stop offset="70%" stop-color="#271b10"/>
+                            <stop offset="100%" stop-color="#170f08"/>
+                        </radialGradient>
+                        <linearGradient id="goldRim" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#f3d266"/>
+                            <stop offset="45%" stop-color="#b88c28"/>
+                            <stop offset="100%" stop-color="#5c4210"/>
+                        </linearGradient>
+
+                        <!-- Trayectorias circulares para textos grabados -->
+                        <path id="path-hebrew-outer" d="M 250,250 m -222,0 a 222,222 0 1,1 444,0 a 222,222 0 1,1 -444,0"/>
+                        <path id="path-concepts-circle" d="M 250,250 m -189,0 a 189,189 0 1,1 378,0 a 189,189 0 1,1 -378,0"/>
+                        <path id="path-hebrew-inner" d="M 250,250 m -161,0 a 161,161 0 1,1 322,0 a 161,161 0 1,1 -322,0"/>
+                    </defs>
+
+                    <!-- Aura de vela detrás del dial -->
+                    <circle cx="250" cy="250" r="245" fill="none" stroke="rgba(245, 158, 11, 0.14)" stroke-width="6"/>
+
+                    <!-- ANILLO 1 (EXTERIOR): Letras Hebreas Cabalísticas (א, מ, ת, ש, י, ה, ו, כ, ר, ב) -->
+                    <g id="ring-outer" class="dial-ring" onclick="girarAnilloManual('outer')">
+                        <circle cx="250" cy="250" r="240" fill="url(#bronzeOuter)" stroke="url(#goldRim)" stroke-width="3" class="ring-highlight"/>
+                        <circle cx="250" cy="250" r="210" fill="none" stroke="rgba(212, 175, 55, 0.45)" stroke-width="1.5"/>
+                        <!-- Remaches de bronce cardinales y diagonales -->
+                        <g fill="#d4af37" opacity="0.85">
+                            <circle cx="250" cy="14" r="3.5"/><circle cx="250" cy="486" r="3.5"/>
+                            <circle cx="14" cy="250" r="3.5"/><circle cx="486" cy="250" r="3.5"/>
+                            <circle cx="83" cy="83" r="3"/><circle cx="417" cy="83" r="3"/>
+                            <circle cx="83" cy="417" r="3"/><circle cx="417" cy="417" r="3"/>
+                        </g>
+                        <!-- Grabado de letras hebreas -->
+                        <text fill="#e6c875" font-size="18" font-family="serif" letter-spacing="23.5" opacity="0.92">
+                            <textPath href="#path-hebrew-outer" startOffset="2%">
+                                א  ·  מ  ·  ת  ·  ש  ·  י  ·  ה  ·  ו  ·  כ  ·  ר  ·  ב  ·
+                            </textPath>
+                        </text>
+                    </g>
+
+                    <!-- ANILLO 2 (INTERMEDIO): Las 7 Palabras Fundamentales -->
+                    <g id="ring-middle" class="dial-ring" onclick="girarAnilloManual('middle')">
+                        <circle cx="250" cy="250" r="208" fill="url(#parchmentRing)" stroke="url(#goldRim)" stroke-width="2.2" class="ring-highlight"/>
+                        <circle cx="250" cy="250" r="176" fill="none" stroke="rgba(212, 175, 55, 0.4)" stroke-width="1.2"/>
+                        <text fill="#f3e5ab" font-size="12.2" font-family="'Cinzel', serif" font-weight="600" letter-spacing="4.6">
+                            <textPath href="#path-concepts-circle" startOffset="1%">
+                                NOMBRE ✦ VERBO ✦ SIGNIFICAR ✦ DECIR ✦ EXPRESAR ✦ PALABRA ✦ IDENTIDAD ✦
+                            </textPath>
+                        </text>
+                    </g>
+
+                    <!-- ANILLO 3 (INTERIOR): Sello de permutación -->
+                    <g id="ring-inner" class="dial-ring" onclick="girarAnilloManual('inner')">
+                        <circle cx="250" cy="250" r="174" fill="url(#bronzeOuter)" stroke="url(#goldRim)" stroke-width="2" class="ring-highlight"/>
+                        <text fill="#cbb882" font-size="12" font-family="serif" letter-spacing="17" opacity="0.78">
+                            <textPath href="#path-hebrew-inner" startOffset="3%">
+                                אמת · שם · דבר · רוח · עפר · גולם ·
+                            </textPath>
+                        </text>
+                    </g>
+
+                    <!-- Punteros fijos superior e inferior -->
+                    <polygon points="250,4 243,22 257,22" fill="#f3d266" stroke="#140d07" stroke-width="1"/>
+                    <polygon points="250,496 243,478 257,478" fill="#d4af37" stroke="#140d07" stroke-width="1"/>
+                </svg>
+
+                <!-- NÚCLEO CENTRAL: LAS 3 RANURAS DE LECTURA DEL HAIKU (5 - 7 - 5) -->
+                <div class="haiku-core-overlay">
+                    <span class="cinzel text-[0.62rem] sm:text-xs tracking-[0.24em] text-[#d4af37]/80 uppercase mb-1 select-none">
+                        Toca cada verso
+                    </span>
+
+                    <!-- Verso 1 (5 sílabas) -->
+                    <div class="verse-slot" role="button" tabindex="0"
+                         aria-label="Permutar primer verso de 5 sílabas"
+                         onclick="cambiarVerso(1)"
+                         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();cambiarVerso(1);}">
+                        <span class="cinzel text-[0.58rem] sm:text-[0.65rem] tracking-[0.22em] text-[#cbb882]/70 uppercase block">5 sílabas</span>
+                        <span id="linea1" class="verse-text italic font-medium">Oculta el nombre:</span>
+                    </div>
+
+                    <div class="w-20 h-px bg-gradient-to-r from-transparent via-[#d4af37]/45 to-transparent my-0.5"></div>
+
+                    <!-- Verso 2 (7 sílabas) -->
+                    <div class="verse-slot" role="button" tabindex="0"
+                         aria-label="Permutar segundo verso de 7 sílabas"
+                         onclick="cambiarVerso(2)"
+                         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();cambiarVerso(2);}">
+                        <span class="cinzel text-[0.58rem] sm:text-[0.65rem] tracking-[0.22em] text-[#cbb882]/70 uppercase block">7 sílabas</span>
+                        <span id="linea2" class="verse-text font-medium">si la palabra es cosa,</span>
+                    </div>
+
+                    <div class="w-20 h-px bg-gradient-to-r from-transparent via-[#d4af37]/45 to-transparent my-0.5"></div>
+
+                    <!-- Verso 3 (5 sílabas) -->
+                    <div class="verse-slot" role="button" tabindex="0"
+                         aria-label="Permutar tercer verso de 5 sílabas"
+                         onclick="cambiarVerso(3)"
+                         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();cambiarVerso(3);}">
+                        <span class="cinzel text-[0.58rem] sm:text-[0.65rem] tracking-[0.22em] text-[#cbb882]/70 uppercase block">5 sílabas</span>
+                        <span id="linea3" class="verse-text italic font-medium">calla la cosa.</span>
+                    </div>
+
+                    <!-- Susurro efímero al disolverse hacia el caos -->
+                    <span id="chaos-whisper" class="chaos-whisper opacity-0 cinzel text-[0.6rem] sm:text-xs tracking-[0.2em] text-[#f59e0b] uppercase mt-1">
+                        vuelve al caos · la arcilla
+                    </span>
+                </div>
+            </div>
+
+            <!-- Controles mecánicos del Críptex -->
+            <div class="w-full flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 mt-5 mb-5">
+                <button type="button" onclick="invertirOrigenFin()"
+                        class="btn-bronze cinzel px-5 py-3 text-xs sm:text-sm tracking-[0.18em] uppercase rounded-full flex items-center justify-center gap-2">
+                    <svg id="invert-icon" class="w-4 h-4 text-[#d4af37] transition-transform duration-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/>
+                    </svg>
+                    Invertir Origen y Fin
+                </button>
+
+                <button type="button" onclick="permutarAzar()"
+                        title="Girar todos los anillos al azar"
+                        class="btn-bronze cinzel px-5 py-3 text-xs sm:text-sm tracking-[0.18em] uppercase rounded-full text-[#cbb882] flex items-center justify-center">
+                    Permutar Azar
+                </button>
+            </div>
+
+            <!-- 3. FORMULARIO DE INSCRIPCIÓN Y ENVÍO DIRECTO A LUDOSOFIA -->
+            <div class="w-full parchment-box rounded-xl p-4 sm:p-5">
+                <form id="form-inscripcion" onsubmit="inscribirYEnviarHallazgo(event)" class="flex flex-col gap-3.5">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <label for="input-pregunta" class="text-[#f3e5ab] text-lg sm:text-xl italic leading-snug block">
+                                ¿Qué pregunta filosófica despierta en ti este haiku?
+                            </label>
+                            <span class="text-xs sm:text-sm text-[#cbb882]/80 block mt-0.5">
+                                Se grabará en la pizarra y se enviará al archivo de <span class="text-[#d4af37]">Ludosofía</span>
+                            </span>
+                        </div>
+                        <span class="text-[#d4af37]/70 text-base shrink-0 pt-0.5">אמת</span>
+                    </div>
+
+                    <!-- Pregunta filosófica (obligatoria) -->
+                    <input type="text" id="input-pregunta" name="pregunta" required autocomplete="off" maxlength="240"
+                           placeholder="Ej: Si borramos el nombre, ¿qué queda de la cosa?"
+                           class="w-full min-h-[48px] bg-[#0d0907]/88 border border-[#d4af37]/45 px-4 py-3 text-lg sm:text-xl rounded-xl text-[#f3e5ab] placeholder-[#cbb882]/45 focus:outline-none focus:border-[#f3d266] transition-colors">
+
+                    <!-- Campo opcional para dejar un mensaje, reflexión o firma al autor -->
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                        <input type="text" id="input-autor" name="autor" autocomplete="name" maxlength="80"
+                               placeholder="Tu nombre o firma (opcional)"
+                               class="sm:col-span-5 min-h-[44px] bg-[#0d0907]/75 border border-[#d4af37]/30 px-3.5 py-2.5 text-base sm:text-lg rounded-xl text-[#f3e5ab] placeholder-[#cbb882]/40 focus:outline-none focus:border-[#f3d266] transition-colors">
+
+                        <input type="text" id="input-mensaje" name="mensaje" autocomplete="off" maxlength="260"
+                               placeholder="Mensaje o contacto para Julián Macías (opcional)"
+                               class="sm:col-span-7 min-h-[44px] bg-[#0d0907]/75 border border-[#d4af37]/30 px-3.5 py-2.5 text-base sm:text-lg rounded-xl text-[#f3e5ab] placeholder-[#cbb882]/40 focus:outline-none focus:border-[#f3d266] transition-colors">
+                    </div>
+
+                    <!-- Botones de envío directo y respaldo por app de correo -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 pt-1">
+                        <button type="submit" id="btn-submit-hallazgo"
+                                class="btn-bronze cinzel px-6 py-3.5 text-xs sm:text-sm tracking-[0.16em] uppercase rounded-xl font-semibold flex items-center justify-center gap-2 flex-grow">
+                            <svg class="w-4 h-4 text-[#f3d266] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                            </svg>
+                            <span id="btn-submit-text">Inscribir y Enviar a Ludosofía</span>
+                        </button>
+
+                        <button type="button" onclick="abrirCorreoRespaldo()"
+                                title="Abrir tu aplicación de correo para escribir a ludosofiaclub@gmail.com"
+                                class="min-h-[44px] cinzel px-4 py-3 text-xs tracking-[0.14em] uppercase rounded-xl border border-[#d4af37]/35 bg-black/45 text-[#cbb882] hover:text-[#f3e5ab] hover:border-[#f3d266] transition-colors flex items-center justify-center gap-1.5 shrink-0">
+                            <svg class="w-4 h-4 text-[#d4af37] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                            App de correo
+                        </button>
+                    </div>
+
+                    <!-- Estado elegante de confirmación del envío postal -->
+                    <div id="mail-status-banner" role="status" aria-live="polite"
+                         class="hidden rounded-lg px-3.5 py-2.5 text-sm sm:text-base border flex items-center justify-between gap-2">
+                        <span id="mail-status-text"></span>
+                        <a id="mail-fallback-link" href="mailto:ludosofiaclub@gmail.com"
+                           class="hidden cinzel text-xs uppercase tracking-wider underline text-[#f3d266] shrink-0">
+                            Enviar manual
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- COLUMNA DERECHA (5 cols): PIZARRA COLABORATIVA "VESTIGIOS DEL NOMBRE" -->
+        <section aria-label="Vestigios del Nombre" class="lg:col-span-5 oak-panel rounded-2xl p-4 sm:p-7 flex flex-col min-h-[480px] max-h-[720px] lg:h-[835px] lg:max-h-none">
+
+            <div class="flex flex-wrap items-start justify-between gap-3 pb-4 mb-4 border-b border-[#d4af37]/25">
+                <div>
+                    <h2 class="cinzel text-xl sm:text-2xl text-[#f3d266] tracking-[0.15em] uppercase">
+                        Vestigios del Nombre
+                    </h2>
+                    <p id="contador-vestigios" class="text-sm sm:text-base text-[#cbb882]/85 italic mt-0.5">
+                        2 huellas grabadas en la arcilla
+                    </p>
+                </div>
+
+                <!-- Acciones discretas de la pizarra -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" onclick="copiarVestigios()"
+                            title="Copiar todos los haikus y preguntas al portapapeles"
+                            class="btn-bronze cinzel text-xs tracking-[0.14em] uppercase px-3.5 py-2.5 rounded-lg flex items-center gap-1.5">
+                        <svg class="w-4 h-4 text-[#d4af37]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                        </svg>
+                        Copiar
+                    </button>
+
+                    <button type="button" onclick="solicitarLimpiarPizarra()"
+                            id="btn-limpiar"
+                            title="Limpiar la pizarra de vestigios"
+                            class="min-h-[44px] cinzel text-xs tracking-[0.14em] uppercase px-3 py-2.5 rounded-lg border border-[#d4af37]/30 bg-black/40 text-[#cbb882]/80 hover:text-[#f3e5ab] hover:border-[#d4af37]/60 transition-colors">
+                        Limpiar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Confirmación inline no intrusiva (sin confirm() nativo) -->
+            <div id="confirm-bar" class="hidden mb-4 p-3.5 rounded-xl bg-[#24150c] border border-[#f59e0b]/50 flex flex-wrap items-center justify-between gap-2.5 text-base">
+                <span class="text-[#f3e5ab] italic">¿Devolver todos los vestigios al silencio?</span>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" onclick="confirmarLimpiarPizarra()"
+                            class="min-h-[38px] cinzel text-xs uppercase tracking-wider px-3.5 py-1.5 rounded bg-[#8c3a2b] text-[#f3e5ab] hover:bg-[#a64432]">
+                        Sí, borrar
+                    </button>
+                    <button type="button" onclick="cancelarLimpiarPizarra()"
+                            class="min-h-[38px] cinzel text-xs uppercase tracking-wider px-3 py-1.5 rounded border border-[#d4af37]/30 text-[#cbb882]">
+                        Cancelar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Lista scrolleable de vestigios -->
+            <div id="lista-vestigios" class="flex-grow overflow-y-auto pr-1.5 space-y-4 custom-scrollbar">
+                <!-- Renderizado dinámico desde JS -->
+            </div>
+
+            <!-- Nota al pie de la pizarra -->
+            <div class="pt-3.5 mt-3 border-t border-[#d4af37]/15 text-center">
+                <p class="text-sm sm:text-base text-[#cbb882]/75 italic">
+                    «En las letras de “rosa” está la rosa y todo el Nilo en la palabra “Nilo”.»
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA CON CONTACTO DIRECTO -->
+    <footer class="w-full max-w-6xl text-center mt-8 pt-4 border-t border-[#d4af37]/15 relative z-10 flex flex-col sm:flex-row items-center justify-between gap-2 px-2">
+        <p class="cinzel text-xs tracking-[0.2em] text-[#cbb882]/70 uppercase">
+            Ludosofía · Investigaciones Filosóficas · El Críptex de Praga
+        </p>
+        <a href="mailto:ludosofiaclub@gmail.com?subject=Mensaje%20desde%20El%20Cr%C3%ADptex%20de%20Praga"
+           class="text-sm sm:text-base text-[#d4af37]/85 hover:text-[#f3d266] transition-colors italic">
+            Contacto directo: ludosofiaclub@gmail.com
+        </a>
+    </footer>
+
+    <script>
+        /**
+         * BANCO DE VERSOS EN MÉTRICA ESTRICTA DE HAIKU (5 - 7 - 5)
+         * Incluye los cuatro tercetos definitivos de la presentación en Sociedad Hebraica Argentina
+         * y sus variaciones combinatorias en torno a las 7 palabras fundamentales:
+         * Nombre, Verbo, Significar, Decir, Expresar, Palabra e Identidad.
+         */
+        const versos = {
+            1: [
+                "Oculta el nombre:",       // Haiku I definitivo (5)
+                "Ciega palabra,",         // Haiku II definitivo (5)
+                "Toda expresión",         // Haiku III definitivo (5)
+                "Si el verbo es Dios",      // Haiku IV definitivo (5)
+                "Nombre de barro,",       // (5)
+                "Letra en la frente:",      // (5)
+                "¿Qué dice el nombre?",     // (5)
+                "Voz que se rompe,"         // (5)
+            ],
+            2: [
+                "si la palabra es cosa,",  // Haiku I definitivo (7)
+                "nombramos el vacío,",     // Haiku II definitivo (7)
+                "busca significado,",      // Haiku III definitivo (7)
+                "la palabra se rompe,",    // Haiku IV definitivo (7)
+                "barro que busca un alma,", // (7)
+                "silencio entre las cosas,", // (7)
+                "arcilla sin memoria,",     // (7)
+                "el verbo nos precede,"     // (7)
+            ],
+            3: [
+                "calla la cosa.",          // Haiku I definitivo (5)
+                "no significa.",           // Haiku II definitivo (5)
+                "al expresarse.",          // Haiku III definitivo (5)
+                "nunca fue Dios.",         // Haiku IV definitivo (5)
+                "la identidad.",           // (5)
+                "nombre perdido.",         // (5)
+                "¿quién barre el templo?", // (5)
+                "sílaba errante."          // (5)
+            ]
+        };
+
+        // Ejemplos iniciales en la pizarra
+        const VESTIGIOS_INICIALES = [
+            {
+                id: 'seed-1',
+                v1: "Oculta el nombre:",
+                v2: "si la palabra es cosa,",
+                v3: "calla la cosa.",
+                pregunta: "Si borramos la letra de la frente, ¿el silencio deshace la materia o la libera?",
+                autor: "Archivo Hebraica",
+                mensaje: "",
+                enviado: true,
+                fecha: "Vestigio inaugural"
+            },
+            {
+                id: 'seed-2',
+                v1: "Si el verbo es Dios",
+                v2: "la palabra se rompe,",
+                v3: "nunca fue Dios.",
+                pregunta: "¿Qué queda de nuestra identidad cuando descubrimos que ningún nombre clausura lo real?",
+                autor: "Ludosofía",
+                mensaje: "",
+                enviado: true,
+                fecha: "Vestigio inaugural"
+            }
+        ];
+
+        let vestigios = [];
+        let estado = { 1: 0, 2: 0, 3: 0 };
+        let angulos = { outer: 0, middle: 0, inner: 0 };
+        let invertido = false;
+        let audioActivo = true;
+        let audioCtx = null;
+
+        // Glifos cabalísticos y arcanos para el efecto de decodificación
+        const GLIFOS_CABALISTICOS = [
+            'א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט', 'י', 'כ', 'ל', 'מ',
+            'נ', 'ס', 'ע', 'פ', 'צ', 'ק', 'ר', 'ש', 'ת', '◈', '✦', '⌘', '∴'
+        ];
+        const animacionesActivas = { 1: null, 2: null, 3: null };
+
+        // Correo oficial de destino y almacenamiento local
+        const DESTINO_EMAIL = 'ludosofiaclub@gmail.com';
+        const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${DESTINO_EMAIL}`;
+        const STORAGE_KEY = 'criptex_praga_vestigios_v2';
+
+        /**
+         * SINTETIZADOR DE ENGRANAJES DE BRONCE (Web Audio API sin archivos externos)
+         */
+        function reproducirSonidoBronce(tipo = 'tick') {
+            if (!audioActivo) return;
+            try {
+                if (!audioCtx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContext();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                const ahora = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                const filter = audioCtx.createBiquadFilter();
+
+                filter.type = 'bandpass';
+                filter.Q.value = 6;
+
+                if (tipo === 'tick') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(195, ahora);
+                    osc.frequency.exponentialRampToValueAtTime(72, ahora + 0.11);
+                    filter.frequency.setValueAtTime(420, ahora);
+                    gain.gain.setValueAtTime(0.08, ahora);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ahora + 0.12);
+                    osc.connect(filter);
+                    filter.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(ahora);
+                    osc.stop(ahora + 0.13);
+                } else if (tipo === 'invert') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(140, ahora);
+                    osc.frequency.exponentialRampToValueAtTime(58, ahora + 0.32);
+                    filter.frequency.setValueAtTime(280, ahora);
+                    gain.gain.setValueAtTime(0.11, ahora);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ahora + 0.34);
+                    osc.connect(filter);
+                    filter.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(ahora);
+                    osc.stop(ahora + 0.35);
+                } else if (tipo === 'inscribir') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(528, ahora);
+                    osc.frequency.exponentialRampToValueAtTime(264, ahora + 0.55);
+                    filter.frequency.setValueAtTime(600, ahora);
+                    gain.gain.setValueAtTime(0.06, ahora);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ahora + 0.58);
+                    osc.connect(filter);
+                    filter.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(ahora);
+                    osc.stop(ahora + 0.6);
+                }
+            } catch (e) {
+                // Silenciar si el navegador bloquea el audio
+            }
+        }
+
+        function toggleAudio() {
+            audioActivo = !audioActivo;
+            const btn = document.getElementById('sound-toggle');
+            const icon = document.getElementById('sound-icon');
+            const text = document.getElementById('sound-text');
+            btn.setAttribute('aria-pressed', String(audioActivo));
+            if (audioActivo) {
+                icon.textContent = '🔊';
+                text.textContent = 'Bronce';
+                reproducirSonidoBronce('tick');
+            } else {
+                icon.textContent = '🔇';
+                text.textContent = 'Silencio';
+            }
+        }
+
+        function mostrarNotificacion(mensaje) {
+            const toast = document.getElementById('toast-notice');
+            const textEl = document.getElementById('toast-text');
+            textEl.textContent = mensaje;
+            toast.classList.remove('opacity-0', 'translate-y-2');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-2');
+            }, 3400);
+        }
+
+        function rotarDial(anillo, deltaGrados) {
+            angulos[anillo] += deltaGrados;
+            const el = document.getElementById(`ring-${anillo}`);
+            if (el) {
+                el.style.transform = `rotate(${angulos[anillo]}deg)`;
+            }
+        }
+
+        function girarAnilloManual(anillo) {
+            if (anillo === 'outer') cambiarVerso(1);
+            if (anillo === 'middle') cambiarVerso(2);
+            if (anillo === 'inner') cambiarVerso(3);
+        }
+
+        /**
+         * EFECTO DE DECODIFICACIÓN CABALÍSTICA (TEXT SCRAMBLE)
+         */
+        function decodificarVerso(numLinea, textoDestino, duracionMs = 680) {
+            const el = document.getElementById(`linea${numLinea}`);
+            if (!el) return;
+
+            if (animacionesActivas[numLinea]) {
+                cancelAnimationFrame(animacionesActivas[numLinea]);
+                animacionesActivas[numLinea] = null;
+            }
+
+            const textoOrigen = el.textContent || "";
+            const longitudMax = Math.max(textoOrigen.length, textoDestino.length);
+            const inicio = performance.now();
+
+            const plan = [];
+            for (let i = 0; i < longitudMax; i++) {
+                const charOrigen = textoOrigen[i] || "";
+                const charDestino = textoDestino[i] || "";
+                const progresoBase = (i / Math.max(1, longitudMax)) * 0.55;
+                const inicioMutacion = progresoBase * duracionMs;
+                const finCristalizacion = Math.min(
+                    duracionMs,
+                    inicioMutacion + duracionMs * (0.32 + Math.random() * 0.13)
+                );
+                plan.push({ charOrigen, charDestino, inicioMutacion, finCristalizacion });
+            }
+
+            el.classList.add('verse-scrambling');
+
+            function paso(ahora) {
+                const transcurrido = ahora - inicio;
+                let htmlSalida = "";
+                let completados = 0;
+
+                for (let i = 0; i < plan.length; i++) {
+                    const item = plan[i];
+                    if (transcurrido >= item.finCristalizacion) {
+                        completados++;
+                        htmlSalida += escaparHTML(item.charDestino);
+                    } else if (transcurrido >= item.inicioMutacion) {
+                        const charRef = item.charDestino || item.charOrigen;
+                        if (charRef === " " || charRef === "") {
+                            htmlSalida += escaparHTML(item.charDestino);
+                        } else {
+                            const glifo = GLIFOS_CABALISTICOS[Math.floor(Math.random() * GLIFOS_CABALISTICOS.length)];
+                            htmlSalida += `<span class="scramble-glyph">${glifo}</span>`;
+                        }
+                    } else {
+                        htmlSalida += escaparHTML(item.charOrigen);
+                    }
+                }
+
+                el.innerHTML = htmlSalida;
+
+                if (completados < plan.length && transcurrido < duracionMs + 40) {
+                    animacionesActivas[numLinea] = requestAnimationFrame(paso);
+                } else {
+                    el.textContent = textoDestino;
+                    el.classList.remove('verse-scrambling');
+                    animacionesActivas[numLinea] = null;
+                }
+            }
+
+            animacionesActivas[numLinea] = requestAnimationFrame(paso);
+        }
+
+        function cambiarVerso(numLinea) {
+            const lista = versos[numLinea];
+            reproducirSonidoBronce('tick');
+
+            if (numLinea === 1) rotarDial('outer', 36);
+            if (numLinea === 2) rotarDial('middle', -51.4);
+            if (numLinea === 3) rotarDial('inner', 60);
+
+            estado[numLinea] = (estado[numLinea] + 1) % lista.length;
+            decodificarVerso(numLinea, lista[estado[numLinea]], 640);
+        }
+
+        function invertirOrigenFin() {
+            const icon = document.getElementById('invert-icon');
+            const badge = document.getElementById('polarity-label');
+
+            reproducirSonidoBronce('invert');
+            rotarDial('outer', 180);
+            rotarDial('inner', -180);
+
+            invertido = !invertido;
+            icon.style.transform = invertido ? 'rotate(180deg)' : 'rotate(0deg)';
+
+            const tempVersos = versos[1];
+            versos[1] = versos[3];
+            versos[3] = tempVersos;
+
+            const tempIdx = estado[1];
+            estado[1] = estado[3];
+            estado[3] = tempIdx;
+
+            badge.textContent = invertido ? 'Fin → Origen' : 'Origen → Fin';
+
+            decodificarVerso(1, versos[1][estado[1]], 740);
+            decodificarVerso(3, versos[3][estado[3]], 740);
+        }
+
+        function permutarAzar(conSonido = true) {
+            if (conSonido) reproducirSonidoBronce('tick');
+
+            rotarDial('outer', 72);
+            rotarDial('middle', -102.8);
+            rotarDial('inner', 120);
+
+            [1, 2, 3].forEach((num, idx) => {
+                const max = versos[num].length;
+                let nuevoIdx;
+                do {
+                    nuevoIdx = Math.floor(Math.random() * max);
+                } while (nuevoIdx === estado[num] && max > 1);
+
+                estado[num] = nuevoIdx;
+                decodificarVerso(num, versos[num][estado[num]], 660 + idx * 90);
+            });
+        }
+
+        function cargarVestigios() {
+            try {
+                const guardados = localStorage.getItem(STORAGE_KEY);
+                if (guardados) {
+                    const parsed = JSON.parse(guardados);
+                    if (Array.isArray(parsed)) {
+                        vestigios = parsed;
+                        return;
+                    }
+                }
+            } catch (e) {}
+            vestigios = [...VESTIGIOS_INICIALES];
+        }
+
+        function guardarVestigios() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(vestigios));
+            } catch (e) {}
+        }
+
+        function escaparHTML(texto) {
+            const div = document.createElement('div');
+            div.textContent = texto || '';
+            return div.innerHTML;
+        }
+
+        function renderizarVestigios() {
+            const contenedor = document.getElementById('lista-vestigios');
+            const contador = document.getElementById('contador-vestigios');
+
+            contador.textContent = vestigios.length === 1
+                ? '1 huella grabada en la arcilla'
+                : `${vestigios.length} huellas grabadas en la arcilla`;
+
+            if (vestigios.length === 0) {
+                contenedor.innerHTML = `
+                    <div class="text-center py-12 px-4 border border-dashed border-[#d4af37]/25 rounded-xl">
+                        <p class="text-[#cbb882]/85 text-xl italic mb-1.5">La arcilla aguarda en silencio.</p>
+                        <p class="text-sm text-[#cbb882]/65">Permuta los versos del Críptex e inscribe tu primera pregunta.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            contenedor.innerHTML = vestigios.map(item => `
+                <article class="vestigio-card rounded-xl p-4 sm:p-5 relative group">
+                    <button type="button" onclick="eliminarVestigio('${escaparHTML(item.id)}')"
+                            title="Borrar este vestigio"
+                            aria-label="Borrar este vestigio"
+                            class="min-w-[36px] min-h-[36px] flex items-center justify-center opacity-55 group-hover:opacity-100 focus:opacity-100 transition-opacity absolute top-2.5 right-2.5 text-sm text-[#cbb882] hover:text-[#f59e0b] rounded-lg">
+                        ✕
+                    </button>
+                    <div class="text-[#cbb882] text-lg sm:text-xl italic leading-snug mb-3 pr-8">
+                        ${escaparHTML(item.v1)}<br>
+                        ${escaparHTML(item.v2)}<br>
+                        ${escaparHTML(item.v3)}
+                    </div>
+                    <p class="text-[#f3e5ab] text-xl sm:text-[1.35rem] font-medium leading-snug">
+                        “${escaparHTML(item.pregunta)}”
+                    </p>
+                    ${item.mensaje ? `
+                        <p class="mt-2 text-base text-[#cbb882]/90 italic border-l border-[#d4af37]/35 pl-2.5">
+                            ${escaparHTML(item.mensaje)}
+                        </p>
+                    ` : ''}
+                    <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs cinzel tracking-widest text-[#d4af37]/70 uppercase">
+                        <span>${escaparHTML(item.autor ? `${item.autor} · ${item.fecha || 'Vestigio'}` : (item.fecha || 'Vestigio'))}</span>
+                        <span>${item.enviado ? '✦ Enviado a Ludosofía' : '5 · 7 · 5'}</span>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        /**
+         * Construye un enlace mailto prellenado como respaldo o envío manual
+         */
+        function construirMailtoURL(haikuTexto, pregunta, autor, mensaje) {
+            const asunto = encodeURIComponent(`El Críptex de Praga — Hallazgo de ${autor || 'un visitante'}`);
+            const cuerpo = encodeURIComponent(
+                `HAIKU PERMUTADO (5 · 7 · 5):\n${haikuTexto}\n\n` +
+                `PREGUNTA FILOSÓFICA:\n«${pregunta}»\n\n` +
+                (mensaje ? `MENSAJE / CONTACTO:\n${mensaje}\n\n` : '') +
+                `FIRMA:\n${autor || 'Anónimo'}\n` +
+                `Enviado desde El Críptex de Praga · Ludosofía`
+            );
+            return `mailto:${DESTINO_EMAIL}?subject=${asunto}&body=${cuerpo}`;
+        }
+
+        function abrirCorreoRespaldo() {
+            const haikuTexto = `${versos[1][estado[1]]}\n${versos[2][estado[2]]}\n${versos[3][estado[3]]}`;
+            const pregunta = document.getElementById('input-pregunta').value.trim() || '(Escribe aquí tu pregunta filosófica)';
+            const autor = document.getElementById('input-autor').value.trim();
+            const mensaje = document.getElementById('input-mensaje').value.trim();
+            window.location.href = construirMailtoURL(haikuTexto, pregunta, autor, mensaje);
+        }
+
+        function mostrarEstadoCorreo(tipo, texto, mailtoHref = '') {
+            const banner = document.getElementById('mail-status-banner');
+            const textEl = document.getElementById('mail-status-text');
+            const linkEl = document.getElementById('mail-fallback-link');
+
+            banner.classList.remove(
+                'hidden',
+                'bg-[#1e2918]/80', 'border-[#65a30d]/50', 'text-[#ecfccb]',
+                'bg-[#2b1810]/85', 'border-[#f59e0b]/50', 'text-[#fde68a]'
+            );
+
+            if (tipo === 'ok') {
+                banner.classList.add('bg-[#1e2918]/80', 'border-[#65a30d]/50', 'text-[#ecfccb]');
+                linkEl.classList.add('hidden');
+            } else {
+                banner.classList.add('bg-[#2b1810]/85', 'border-[#f59e0b]/50', 'text-[#fde68a]');
+                if (mailtoHref) {
+                    linkEl.href = mailtoHref;
+                    linkEl.classList.remove('hidden');
+                } else {
+                    linkEl.classList.add('hidden');
+                }
+            }
+
+            textEl.textContent = texto;
+        }
+
+        /**
+         * Inscribe el hallazgo en la pizarra local, lo envía automáticamente a
+         * ludosofiaclub@gmail.com vía FormSubmit AJAX y disuelve el poema del centro.
+         */
+        async function inscribirYEnviarHallazgo(event) {
+            event.preventDefault();
+
+            const inputPregunta = document.getElementById('input-pregunta');
+            const inputAutor = document.getElementById('input-autor');
+            const inputMensaje = document.getElementById('input-mensaje');
+            const btnSubmit = document.getElementById('btn-submit-hallazgo');
+            const btnText = document.getElementById('btn-submit-text');
+
+            const pregunta = inputPregunta.value.trim();
+            const autor = inputAutor.value.trim();
+            const mensaje = inputMensaje.value.trim();
+            if (!pregunta) return;
+
+            const v1 = versos[1][estado[1]];
+            const v2 = versos[2][estado[2]];
+            const v3 = versos[3][estado[3]];
+            const haikuCompleto = `${v1}\n${v2}\n${v3}`;
+
+            const ahora = new Date();
+            const hora = ahora.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
+
+            const nuevoVestigio = {
+                id: 'v-' + Date.now(),
+                v1,
+                v2,
+                v3,
+                pregunta,
+                autor,
+                mensaje,
+                enviado: false,
+                fecha: `Inscripción · ${hora}`
+            };
+
+            // 1. Guardar inmediatamente en la pizarra local
+            vestigios.unshift(nuevoVestigio);
+            guardarVestigios();
+            renderizarVestigios();
+
+            // 2. Bloquear botón mientras se transmite por AJAX
+            btnSubmit.disabled = true;
+            btnText.textContent = 'Transmitiendo al archivo...';
+
+            const mailtoRespaldo = construirMailtoURL(haikuCompleto, pregunta, autor, mensaje);
+
+            try {
+                const respuesta = await fetch(FORMSUBMIT_ENDPOINT, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        _subject: `El Críptex de Praga — Nuevo hallazgo${autor ? ' de ' + autor : ''}`,
+                        _template: 'table',
+                        _captcha: 'false',
+                        Haiku: `${v1} / ${v2} / ${v3}`,
+                        Pregunta_Filosofica: pregunta,
+                        Autor: autor || 'Visitante anónimo',
+                        Mensaje_o_Contacto: mensaje || '(Sin mensaje adicional)',
+                        Origen: window.location.href
+                    })
+                });
+
+                if (respuesta.ok) {
+                    nuevoVestigio.enviado = true;
+                    guardarVestigios();
+                    renderizarVestigios();
+                    mostrarEstadoCorreo('ok', `✦ Hallazgo enviado directamente a ${DESTINO_EMAIL}`);
+                    mostrarNotificacion('Hallazgo inscrito y enviado a Ludosofía');
+                } else {
+                    throw new Error('Respuesta no satisfactoria del servidor postal');
+                }
+            } catch (err) {
+                mostrarEstadoCorreo(
+                    'warn',
+                    'Grabado en tu pizarra. Si el envío directo quedó pendiente, puedes enviarlo por correo:',
+                    mailtoRespaldo
+                );
+                mostrarNotificacion('Grabado en pizarra · Disponible envío manual por correo');
+            } finally {
+                btnSubmit.disabled = false;
+                btnText.textContent = 'Inscribir y Enviar a Ludosofía';
+
+                inputPregunta.value = '';
+                inputMensaje.value = '';
+                inputPregunta.blur();
+
+                reproducirSonidoBronce('inscribir');
+
+                // Susurro de disolución y permutación hacia el caos
+                const whisper = document.getElementById('chaos-whisper');
+                whisper.classList.remove('opacity-0');
+                whisper.classList.add('opacity-100');
+
+                setTimeout(() => {
+                    permutarAzar(false);
+                }, 320);
+
+                setTimeout(() => {
+                    whisper.classList.remove('opacity-100');
+                    whisper.classList.add('opacity-0');
+                }, 1900);
+            }
+        }
+
+        function eliminarVestigio(id) {
+            vestigios = vestigios.filter(v => v.id !== id);
+            guardarVestigios();
+            renderizarVestigios();
+            mostrarNotificacion('Vestigio devuelto a la arcilla');
+        }
+
+        function solicitarLimpiarPizarra() {
+            if (vestigios.length === 0) return;
+            document.getElementById('confirm-bar').classList.remove('hidden');
+        }
+
+        function cancelarLimpiarPizarra() {
+            document.getElementById('confirm-bar').classList.add('hidden');
+        }
+
+        function confirmarLimpiarPizarra() {
+            vestigios = [];
+            guardarVestigios();
+            renderizarVestigios();
+            cancelarLimpiarPizarra();
+            mostrarNotificacion('La pizarra ha vuelto al silencio');
+        }
+
+        function copiarVestigios() {
+            if (vestigios.length === 0) {
+                mostrarNotificacion('No hay vestigios para copiar');
+                return;
+            }
+
+            const texto = [
+                "EL CRÍPTEX DE PRAGA — VESTIGIOS DEL NOMBRE",
+                "Ludosofía · Sociedad Hebraica Argentina",
+                "==========================================",
+                "",
+                ...vestigios.map((item, idx) => (
+                    `#${vestigios.length - idx} (${item.autor ? item.autor + ' · ' : ''}${item.fecha || 'Vestigio'})\n${item.v1}\n${item.v2}\n${item.v3}\nPregunta: «${item.pregunta}»` +
+                    (item.mensaje ? `\nMensaje: ${item.mensaje}` : '') + `\n`
+                ))
+            ].join("\n");
+
+            try {
+                const textarea = document.createElement('textarea');
+                textarea.value = texto;
+                textarea.setAttribute('readonly', '');
+                textarea.style.position = 'fixed';
+                textarea.style.left = '-9999px';
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                mostrarNotificacion(`${vestigios.length} vestigio(s) copiados al portapapeles`);
+            } catch (err) {
+                mostrarNotificacion('No se pudo copiar al portapapeles');
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            cargarVestigios();
+            renderizarVestigios();
+        });
+    </script>
+</body>
+</html>
